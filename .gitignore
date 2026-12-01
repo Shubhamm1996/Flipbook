@@ -1,0 +1,28 @@
+# Frontend dependencies and generated bundles
+frontend/node_modules/
+frontend/dist/
+
+# Backend build output and uploaded publications
+backend/target/
+backend/uploads/
+
+# Local environment files and secrets
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+
+# IDE and operating system files
+.idea/
+.vscode/
+*.iml
+.classpath
+.project
+.settings/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

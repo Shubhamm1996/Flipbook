@@ -1,0 +1,34 @@
+server:
+  port: ${SERVER_PORT:8081}
+  error:
+    include-message: always
+
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/arai_flipbook?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Kolkata}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 105MB
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}
+    expiration-ms: ${JWT_EXPIRATION_MS:28800000}
+  admin:
+    username: ${ADMIN_USERNAME}
+    password: ${ADMIN_PASSWORD}
+  storage:
+    upload-dir: ${APP_UPLOAD_DIR:./uploads}
+  cors:
+    allowed-origin: ${FRONTEND_ORIGIN:http://localhost:5173}
