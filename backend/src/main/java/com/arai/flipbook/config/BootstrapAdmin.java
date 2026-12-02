@@ -1,3 +1,4 @@
+
 package com.arai.flipbook.config;
 
 import com.arai.flipbook.entity.AdminUser;
@@ -10,17 +11,36 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 
 @Configuration
 public class BootstrapAdmin {
+
     @Bean
-    CommandLineRunner createInitialAdmin(AdminUserRepository users, PasswordEncoder encoder,
-        @Value("${app.admin.username}") String username,
-        @Value("${app.admin.password}") String password) {
+    CommandLineRunner createOrUpdateAdmin(
+            AdminUserRepository users,
+            PasswordEncoder encoder,
+            @Value("${app.admin.username}") String username,
+            @Value("${app.admin.password}") String password) {
+
         return args -> {
-            if (users.findByUsername(username).isEmpty()) {
+            var existingUser = users.findByUsername(username);
+
+            if (existingUser.isPresent()) {
+                AdminUser admin = existingUser.get();
+
+                admin.setPasswordHash(encoder.encode(password));
+                admin.setRole("ROLE_ADMIN");
+
+                users.save(admin);
+
+                System.out.println("Admin credentials synchronized from configuration: " + username);
+
+            } else {
                 AdminUser admin = new AdminUser();
+
                 admin.setUsername(username);
                 admin.setPasswordHash(encoder.encode(password));
                 admin.setRole("ROLE_ADMIN");
+
                 users.save(admin);
+
                 System.out.println("Created initial administrator: " + username);
             }
         };
